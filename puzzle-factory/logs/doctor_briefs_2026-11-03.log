@@ -1,0 +1,39 @@
+[briefs 5/147]
+[briefs 10/147]
+[briefs 15/147]
+WARN: brief attempt 1 failed: HTTP Error 500: Internal Server Error
+[briefs 20/147]
+[briefs 25/147]
+[briefs 30/147]
+[briefs 35/147]
+WARN: brief attempt 1 failed: HTTP Error 500: Internal Server Error
+[briefs 40/147]
+[briefs 45/147]
+[briefs 50/147]
+--- run 3: server pre-started with OLLAMA_CONTEXT_LENGTH=1024 ---
+[briefs 5/97]
+[briefs 10/97]
+[briefs 15/97]
+WARN: brief attempt 1 failed: HTTP Error 500: Internal Server Error
+[briefs 20/97]
+[briefs 25/97]
+--- run 4: server pre-started with OLLAMA_CONTEXT_LENGTH=1024 ---
+WARN: brief attempt 1 failed: timed out
+[briefs 5/72]
+[briefs 10/72]
+[briefs 15/72]
+[briefs 20/72]
+[briefs 25/72]
+WARN: brief attempt 1 failed: HTTP Error 500: Internal Server Error
+[briefs 30/72]
+[briefs 35/72]
+[briefs 40/72]
+[briefs 45/72]
+[briefs 50/72]
+[briefs 55/72]
+WARN: brief attempt 1 failed: HTTP Error 500: Internal Server Error
+[briefs 60/72]
+[briefs 65/72]
+[briefs 70/72]
+[briefs 72/72]
+{"games_pulled": 0, "games_checked": 0, "moves_checked": 0, "leaks_found": 0, "briefs_written": 72, "briefs_null": 0, "masters_fetched": 0, "skipped_anomaly": 0, "skipped_no_pv": 0, "wdl_enabled": false, "ollama_available": true}

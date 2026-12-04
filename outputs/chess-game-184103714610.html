@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--hatch-widget-text); background: transparent; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 12px; }
+  .hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .hdr h2 { font-size: 17px; margin: 0; }
+  .hdr .sub { font-size: 12px; color: var(--hatch-widget-muted); }
+  .result { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px;
+            background: var(--hatch-widget-accent); color: var(--hatch-widget-on-accent); margin: 6px 0; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .stat { flex: 1 1 100px; background: var(--hatch-widget-surface); border: 1px solid var(--hatch-widget-border);
+          border-radius: 10px; padding: 8px 10px; text-align: center; }
+  .stat .v { font-size: 18px; font-weight: 700; }
+  .stat .l { font-size: 11px; color: var(--hatch-widget-muted); }
+  .boardrow { display: flex; gap: 10px; align-items: stretch; }
+  .boardwrap { position: relative; width: 100%; max-width: 380px; aspect-ratio: 1/1; }
+  svg.board { width: 100%; height: 100%; display: block; border-radius: 8px; }
+  .evalbar { width: 26px; border-radius: 6px; background: var(--hatch-widget-surface-muted);
+             border: 1px solid var(--hatch-widget-border); position: relative; overflow: hidden; min-height: 200px; }
+  .evalfill { position: absolute; bottom: 0; left: 0; right: 0; background: #4a4a4a; transition: height .3s; }
+  .evaillab { font-size: 10px; text-align: center; color: var(--hatch-widget-muted); margin-top: 4px; }
+  .moment-nav { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; }
+  .moment-nav button { background: var(--hatch-widget-surface); color: var(--hatch-widget-text);
+      border: 1px solid var(--hatch-widget-border); border-radius: 8px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+  .moment-nav button:disabled { opacity: .35; cursor: default; }
+  .moment-title { font-weight: 700; font-size: 14px; flex: 1; text-align: center; }
+  .moment-body { background: var(--hatch-widget-surface); border: 1px solid var(--hatch-widget-border);
+                 border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+  .moment-body .tag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 12px;
+                     padding: 1px 9px; margin-bottom: 6px; }
+  .tag.good { background: #1b7a3d; color: #fff; }
+  .tag.bad { background: #b3261e; color: #fff; }
+  .tag.info { background: #555; color: #fff; }
+  .moment-body p { margin: 6px 0; }
+  .moment-body code { background: var(--hatch-widget-surface-muted); padding: 1px 5px; border-radius: 4px;
+                     font-size: 12px; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin: 10px 0 2px; flex-wrap: wrap; }
+  .dots button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--hatch-widget-border);
+      background: var(--hatch-widget-surface); color: var(--hatch-widget-text); font-size: 11px; cursor: pointer; padding: 0; }
+  .dots button.active { background: var(--hatch-widget-accent); color: var(--hatch-widget-on-accent); border-color: transparent; }
+  .chart { margin-top: 14px; }
+  .chart h3, .takeaways h3 { font-size: 14px; margin: 0 0 6px; }
+  .takeaways { margin-top: 12px; }
+  .takeaways ul { margin: 6px 0; padding-left: 20px; font-size: 13px; line-height: 1.55; }
+  .legend { display: flex; gap: 14px; font-size: 11px; color: var(--hatch-widget-muted); margin-top: 6px; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h2>Game Analysis</h2>
+    <div class="sub">Ashi2306 (1448) vs <b>HighPressureCooker</b> (1450)</div>
+  </div>
+  <span class="result">0&ndash;1 &middot; You won as Black</span>
+  <div class="sub" style="font-size:12px;color:var(--hatch-widget-muted)">10+0 Rapid &middot; Colle System vs passive setup &middot; 33 moves</div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="boardrow">
+    <div class="boardwrap"><svg class="board" id="board" viewBox="0 0 800 800"></svg></div>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div class="evalbar"><div class="evalfill" id="evalfill"></div></div>
+      <div class="evaillab" id="evallab"></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:#2ca02c"></span>engine's best</span>
+    <span><span class="sw" style="background:#d62728"></span>your move (mistake)</span>
+    <span><span class="sw" style="background:#1f77b4"></span>your move (good)</span>
+  </div>
+
+  <div class="moment-nav">
+    <button id="prev">&larr;</button>
+    <div class="moment-title" id="mtitle"></div>
+    <button id="next">&rarr;</button>
+  </div>
+  <div class="moment-body" id="mbody"></div>
+  <div class="dots" id="dots"></div>
+
+  <div class="chart">
+    <h3>Evaluation through the game (White's view)</h3>
+    <svg id="chart" viewBox="0 0 560 150" style="width:100%;height:auto;display:block;"></svg>
+    <div class="legend"><span>Above the line = White better &middot; below = you better</span></div>
+  </div>
+
+  <div class="takeaways">
+    <h3>Takeaways for your next games</h3>
+    <ul>
+      <li><b>Don't go pawn-grabbing when your position needs defending.</b> 18...Nxf4 won a pawn but dropped your whole advantage; 18...Rb8 held everything.</li>
+      <li><b>Knights belong in the center.</b> 19...Nh5 put it on the rim; 19...Ne6 kept it dominant. "A knight on the rim is dim" is a clich&eacute; because it's true.</li>
+      <li><b>When you're winning, checks first.</b> 27...Qxf2+ was mate in 6. Train yourself to calculate forcing moves before "natural" ones.</li>
+      <li><b>Your strengths this game:</b> punishing loose play (8...Bg4!), the thematic central break 14...e5, and two engine-best attacking moves (23...Nf4!, 24...Rd5!) that finished it.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const GLYPHS = {k:'\u265a',q:'\u265b',r:'\u265c',b:'\u265d',n:'\u265e',p:'\u265f',
+                K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659'};
+const LIGHT = '#ecd9b0', DARK = '#a06b42';
+
+function sqXY(sq){ const f = sq.charCodeAt(0)-97, r = 8-parseInt(sq[1]);
+  return {x: f*100+50, y: r*100+50}; }
+
+function drawBoard(svg, fen, arrows, lastMove){
+  const NS='http://www.w3.org/2000/svg';
+  svg.innerHTML='';
+  const parts = fen.split(' ')[0].split('/');
+  const hl = {};
+  if(lastMove){ hl[lastMove.slice(0,2)]=1; hl[lastMove.slice(2,4)]=1; }
+  for(let r=0;r<8;r++) for(let f=0;f<8;f++){
+    const rect=document.createElementNS(NS,'rect');
+    rect.setAttribute('x',f*100); rect.setAttribute('y',r*100);
+    rect.setAttribute('width',100); rect.setAttribute('height',100);
+    const sq = String.fromCharCode(97+f)+(8-r);
+    let col = (r+f)%2 ? DARK : LIGHT;
+    rect.setAttribute('fill', col);
+    if(hl[sq]) rect.setAttribute('fill', (r+f)%2 ? '#c9a227' : '#e8c95c');
+    rect.setAttribute('opacity', hl[sq] ? 0.75 : 1);
+    svg.appendChild(rect);
+  }
+  // coordinates
+  for(let i=0;i<8;i++){
+    const t1=document.createElementNS(NS,'text');
+    t1.setAttribute('x',8); t1.setAttribute('y',i*100+22); t1.setAttribute('font-size','22');
+    t1.setAttribute('fill',(i%2)?DARK:LIGHT); t1.textContent=8-i; svg.appendChild(t1);
+    const t2=document.createElementNS(NS,'text');
+    t2.setAttribute('x',i*100+78); t2.setAttribute('y',792); t2.setAttribute('font-size','22');
+    t2.setAttribute('fill',(i%2)?LIGHT:DARK); t2.textContent=String.fromCharCode(97+i); svg.appendChild(t2);
+  }
+  // pieces
+  const rows = parts;
+  for(let r=0;r<8;r++){ let f=0;
+    for(const ch of rows[r]){
+      if(/\d/.test(ch)){ f+=parseInt(ch); continue; }
+      const t=document.createElementNS(NS,'text');
+      t.setAttribute('x',f*100+50); t.setAttribute('y',r*100+50);
+      t.setAttribute('text-anchor','middle'); t.setAttribute('dominant-baseline','central');
+      t.setAttribute('font-size','68');
+      const isW = ch===ch.toUpperCase();
+      t.setAttribute('fill', isW ? '#fafafa' : '#1a1a1a');
+      t.setAttribute('stroke', isW ? '#1a1a1a' : '#fafafa');
+      t.setAttribute('stroke-width','1.5');
+      t.textContent = GLYPHS[ch];
+      svg.appendChild(t); f++;
+    }
+  }
+  // arrows
+  const defs=document.createElementNS(NS,'defs');
+  const cols={green:'#2ca02c',red:'#d62728',blue:'#1f77b4'};
+  for(const c of Object.keys(cols)){
+    const m=document.createElementNS(NS,'marker');
+    m.setAttribute('id','ah-'+c); m.setAttribute('markerWidth','10'); m.setAttribute('markerHeight','10');
+    m.setAttribute('refX','7'); m.setAttribute('refY','3'); m.setAttribute('orient','auto');
+    const p=document.createElementNS(NS,'path'); p.setAttribute('d','M0,0 L8,3 L0,6 Z');
+    p.setAttribute('fill',cols[c]); m.appendChild(p); defs.appendChild(m);
+  }
+  svg.appendChild(defs);
+  (arrows||[]).forEach(a=>{
+    const p1=sqXY(a.from), p2=sqXY(a.to);
+    const dx=p2.x-p1.x, dy=p2.y-p1.y, len=Math.hypot(dx,dy)||1;
+    const ux=dx/len, uy=dy/len;
+    const x1=p1.x+ux*28, y1=p1.y+uy*28, x2=p2.x-ux*34, y2=p2.y-uy*34;
+    const line=document.createElementNS(NS,'line');
+    line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+    line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+    line.setAttribute('stroke',cols[a.color]); line.setAttribute('stroke-width','14');
+    line.setAttribute('stroke-linecap','round'); line.setAttribute('opacity','0.85');
+    line.setAttribute('marker-end','url(#ah-'+a.color+')');
+    svg.appendChild(line);
+  });
+}
+
+// ---- data injected by generator ----
+const MOMENTS = [{"move": "8... Bg4!", "fen": "r2q1rk1/pppbppbp/2np1np1/1B6/P2P3P/2N1PN2/1PP1QPP1/R1B1K2R b KQ - 0 8", "tag": "good", "taglabel": "Excellent", "html": "<p><b>Punishing White's loosening 8.h4</b></p><p>White weakened their kingside for nothing, and you found the engine's <b>#1 choice</b>: pinning the f3 knight and turning h4 into a weakness instead of an attack. This is exactly how you punish premature flank pawn pushes.</p>", "arrows": [{"from": "d7", "to": "g4", "color": "blue"}], "lastmove": null, "evalWhite": 0.85, "evalLabel": "+0.9"}, {"move": "14... e5!", "fen": "r2qr1k1/p1p1ppb1/2pp2p1/3n4/P2PN3/3QPP2/1PP2P2/R1B1K2R b KQ - 1 14", "tag": "good", "taglabel": "Excellent", "html": "<p><b>The thematic central break</b></p><p>After the h-file opened, you struck in the center &mdash; again the engine's <b>top choice</b>. When your opponent is distracted on the wing, the center is where games are decided. Textbook.</p>", "arrows": [{"from": "e7", "to": "e5", "color": "blue"}], "lastmove": null, "evalWhite": -0.35, "evalLabel": "-0.4"}, {"move": "16... Kg7?", "fen": "r2qr1k1/p1p2p2/2pp2p1/3nb3/P3N3/3QPP2/1PP2P2/R1B1K1R1 b Q - 1 16", "tag": "bad", "taglabel": "Inaccuracy", "html": "<p><b>The airy king walk</b></p><p>White had just blundered with 16.Rg1? and you were up a full pawn in evaluation &mdash; then you stepped your king <i>toward</i> the half-open g-file and gave back ~0.7 pawns. <code>16...Rb8</code> activates the rook and keeps the king out of the draft.</p>", "arrows": [{"from": "g8", "to": "g7", "color": "red"}, {"from": "a8", "to": "b8", "color": "green"}], "lastmove": null, "evalWhite": -1.04, "evalLabel": "-1.0"}, {"move": "18... Nxf4?", "fen": "r2qr3/p1p2pk1/2pp1bp1/3n4/P1Q1NP2/4P3/1PP2P2/R1B1K1R1 b Q - 2 18", "tag": "bad", "taglabel": "Mistake", "html": "<p><b>The pawn grab</b></p><p>Your knight was beautifully centralized on d5 and you were slightly better &mdash; then you snatched the f4 pawn and let White win the c6 pawn with 19.Qxc6. <code>18...Rb8</code> defended everything and kept the edge. <b>Rule: don't go shopping when your position needs guarding.</b></p>", "arrows": [{"from": "d5", "to": "f4", "color": "red"}, {"from": "a8", "to": "b8", "color": "green"}], "lastmove": null, "evalWhite": -0.26, "evalLabel": "-0.3"}, {"move": "19... Nh5?", "fen": "r2qr3/p1p2pk1/2Qp1bp1/8/P3Nn2/4P3/1PP2P2/R1B1K1R1 b Q - 0 19", "tag": "bad", "taglabel": "Big mistake", "html": "<p><b>Knight on the rim</b></p><p>The biggest error of your game: retreating to the edge cost a full pawn (~1.0). The engine's move, <code>19...Ne6!</code>, keeps the knight central and was actually <i>good</i> for Black. Old clich&eacute;, still true: a knight on the rim is dim.</p>", "arrows": [{"from": "f4", "to": "h5", "color": "red"}, {"from": "f4", "to": "e6", "color": "green"}], "lastmove": null, "evalWhite": 0.16, "evalLabel": "+0.2"}, {"move": "23... Nf4!", "fen": "r7/p1p2pk1/3p1qp1/4r2n/P7/1P1QP3/2P2P2/R1B1K1R1 b Q - 0 23", "tag": "good", "taglabel": "Brilliant", "html": "<p><b>The shot that won the game</b></p><p>White collapsed with 23.b3?? (a ~2.6-pawn blunder), and you found the engine's <b>#1 move</b>: the knight leaps in, hitting the queen and tearing open White's position. From here you never looked back. This is the move of the game &mdash; well played.</p>", "arrows": [{"from": "h5", "to": "f4", "color": "blue"}], "lastmove": null, "evalWhite": -2.53, "evalLabel": "-2.5"}, {"move": "24... Rd5!", "fen": "r7/p1p2pk1/3p1qp1/4r3/P4n2/1P2P3/2PQ1P2/R1B1K1R1 b Q - 2 24", "tag": "good", "taglabel": "Excellent", "html": "<p><b>Piling on</b></p><p>Another engine top choice. The rook dominates the center, and White's desperate 25.Qxd5?? just dropped the queen for a rook. When your opponent starts hanging pieces, stay forcing and let them.</p>", "arrows": [{"from": "e5", "to": "d5", "color": "blue"}], "lastmove": null, "evalWhite": -4.65, "evalLabel": "-4.7"}, {"move": "27... Qc3+?", "fen": "4r3/p1p2pk1/3p1qp1/3n4/P7/1P2P3/R1PK1P2/2B3R1 b - - 3 27", "tag": "info", "taglabel": "Missed win", "html": "<p><b>The mate you left on the table</b></p><p>You were completely winning, but <code>27...Qxf2+</code> started a <b>forced mate in 19</b>. Qc3+ still won easily &mdash; but build the habit: when you're winning, calculate the checks first. Forcing moves end games fastest.</p>", "arrows": [{"from": "f6", "to": "c3", "color": "blue"}, {"from": "f6", "to": "f2", "color": "green"}], "lastmove": null, "evalWhite": -100, "evalLabel": "M19"}];
+const EVALS = [0.2, 0.36, 0.37, 0.21, 0.2, -0.21, -0.12, -0.92, -0.94, -0.62, -0.2, 0.13, 0.04, -0.25, -0.36, -0.41, -0.19, 0.27, 1.65, -0.39, -0.29, 0.3, -2.61, -4.91, -5.89, -5.18, -6.07, -6.08, -6.05, -6.14, -8.54, -10, -10, -10.0];   // white-perspective pawns after each black move, plus final
+const STATS = [{"v": "0&ndash;1", "l": "You won as Black"}, {"v": "14/33", "l": "Engine top-choice moves"}, {"v": "19...Nh5?", "l": "Biggest mistake (&minus;1.0)"}, {"v": "23...Nf4!", "l": "Move of the game"}];
+
+let idx = 0;
+const svg = document.getElementById('board');
+function render(){
+  const m = MOMENTS[idx];
+  document.getElementById('mtitle').textContent = (idx+1)+' / '+MOMENTS.length+'  \u00b7  '+m.move;
+  const body = document.getElementById('mbody');
+  body.innerHTML = '<span class="tag '+m.tag+'">'+m.taglabel+'</span>'+m.html;
+  drawBoard(svg, m.fen, m.arrows, m.lastmove);
+  const e = m.evalWhite; // white perspective
+  const clamped = Math.max(-5, Math.min(5, e));
+  const pct = 50 - clamped*10;
+  document.getElementById('evalfill').style.height = pct+'%';
+  document.getElementById('evallab').textContent = (e>0?'+':'')+e.toFixed(1);
+  document.getElementById('prev').disabled = idx===0;
+  document.getElementById('next').disabled = idx===MOMENTS.length-1;
+  const dots=document.getElementById('dots'); dots.innerHTML='';
+  MOMENTS.forEach((mm,i)=>{
+    const b=document.createElement('button'); b.textContent=i+1;
+    if(i===idx) b.className='active';
+    b.onclick=()=>{idx=i;render();}; dots.appendChild(b);
+  });
+  const st = window.hatchWidget ? window.hatchWidget.getState({i:0}) : {i:0};
+}
+document.getElementById('prev').onclick=()=>{ if(idx>0){idx--;render();} };
+document.getElementById('next').onclick=()=>{ if(idx<MOMENTS.length-1){idx++;render();} };
+
+// stats
+(function(){
+  const el=document.getElementById('stats');
+  STATS.forEach(s=>{ el.innerHTML += '<div class="stat"><div class="v">'+s.v+'</div><div class="l">'+s.l+'</div></div>'; });
+})();
+
+// eval chart
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const c=document.getElementById('chart'); const W=560,H=150,mid=H/2;
+  const pts = EVALS.map((e,i)=>{ const cl=Math.max(-6,Math.min(6,e));
+    return [i/(EVALS.length-1)*W, mid - cl/6*(H/2-8)]; });
+  const bg1=document.createElementNS(NS,'rect');
+  bg1.setAttribute('x',0);bg1.setAttribute('y',0);bg1.setAttribute('width',W);bg1.setAttribute('height',mid);
+  bg1.setAttribute('fill','rgba(120,120,120,0.12)'); c.appendChild(bg1);
+  const zero=document.createElementNS(NS,'line');
+  zero.setAttribute('x1',0);zero.setAttribute('y1',mid);zero.setAttribute('x2',W);zero.setAttribute('y2',mid);
+  zero.setAttribute('stroke','var(--hatch-widget-border)');zero.setAttribute('stroke-width','1');c.appendChild(zero);
+  const path=document.createElementNS(NS,'path');
+  path.setAttribute('d','M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L'));
+  path.setAttribute('fill','none');path.setAttribute('stroke','#1f77b4');path.setAttribute('stroke-width','2');
+  c.appendChild(path);
+  // key moment markers
+  [7, 13, 15, 17, 18, 22, 23, 26].forEach(mi=>{
+    const x=mi/(EVALS.length-1)*W;
+    const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',x);l.setAttribute('y1',0);l.setAttribute('x2',x);l.setAttribute('y2',H);
+    l.setAttribute('stroke','#d62728');l.setAttribute('stroke-width','1');l.setAttribute('stroke-dasharray','4,3');
+    l.setAttribute('opacity','0.6'); c.appendChild(l);
+  });
+})();
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+WARN: masters fetch failed for fen r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/2P2N2/PP...: Remote end closed connection without response
+WARN: masters fetch failed for fen r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP...: Remote end closed connection without response
+WARN: masters fetch failed for fen r2qr1k1/pppbbppp/2np1n2/1B2p3/4P3/2PPBN2...: Remote end closed connection without response
+WARN: brief attempt 1 failed: HTTP Error 500: Internal Server Error
+WARN: brief attempt 2 failed: HTTP Error 500: Internal Server Error
+WARN: brief attempt 3 failed: HTTP Error 500: Internal Server Error
+Pulled 50 games, 1 not yet doctor-checked.
+Masters: 12 unique opening FENs needed, 7 fetched new (cache had 36 rows).
+[1/1] 187493536408 eco=C65 moves=12 leaks=1
+[briefs 1/1]
+{"games_pulled": 50, "games_checked": 1, "moves_checked": 12, "leaks_found": 1, "briefs_written": 0, "briefs_null": 1, "masters_fetched": 7, "skipped_anomaly": 1, "skipped_no_pv": 0, "wdl_enabled": true, "ollama_available": true, "masters_cache_rows": 43}

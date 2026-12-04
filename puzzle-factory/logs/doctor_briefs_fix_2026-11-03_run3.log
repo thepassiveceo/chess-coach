@@ -1,0 +1,9 @@
+[briefs 5/34]
+[briefs 10/34]
+[briefs 15/34]
+[briefs 20/34]
+WARN: brief attempt 1 failed: HTTP Error 500: Internal Server Error
+[briefs 25/34]
+[briefs 30/34]
+[briefs 34/34]
+{"games_pulled": 0, "games_checked": 0, "moves_checked": 0, "leaks_found": 0, "briefs_written": 34, "briefs_null": 0, "masters_fetched": 0, "skipped_anomaly": 0, "skipped_no_pv": 0, "wdl_enabled": false, "ollama_available": true}

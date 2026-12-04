@@ -1,0 +1,60 @@
+{
+ "takeaways": [
+  "You were up more than +7 in this game. The loss wasn't the opening or middlegame \u2014 it was endgame technique plus the clock.",
+  "When you're winning a rook endgame, the engine's answer was the same every time: Bb5+ \u2014 activate the king and bishop, push the passed pawn. You kept reaching for rook checks instead.",
+  "Up material with minutes left: simplify. Trade pieces, push pawns, make simple active moves. Don't hunt the perfect finish.",
+  "Two of tonight's three losses were on time. When the clock is the enemy, fast and simple beats slow and perfect."
+ ],
+ "pattern_note": "This is the second night in a row where a completely winning position slipped through time trouble \u2014 the 26...Rf7? looseness from yesterday's win has a cousin here: winning positions need the simple, tightening move, not the flashy one.",
+ "moments": [
+  {
+   "idx": 131,
+   "chip": "Blunder",
+   "delta": "-4.4",
+   "headline": "66...Kf4?? threw away a +7 position",
+   "body": "The king marched forward looking for mate and walked straight into a tactic. In one move a completely won endgame became a fight for survival \u2014 and the clock finished the job two moves later.",
+   "engine_note": "66...Bb5+! was the move (Bb5+ Kf3 Kd5 Bc8 Kc4) \u2014 check, improve the king, keep the bind. King activity means centralizing safely, not charging."
+  },
+  {
+   "idx": 125,
+   "chip": "Mistake",
+   "delta": "-2.1",
+   "headline": "63...f3? pushed the wrong pawn break",
+   "body": "You were still winning here, but f3 let White's king get active and created counterplay out of nothing. The win needed calm consolidation, not a break.",
+   "engine_note": "63...Bb5+! again (Bb5+ Kc2 f3 Bd3 f2) \u2014 checks and king activity first, pawn breaks when they're free."
+  },
+  {
+   "idx": 117,
+   "chip": "Mistake",
+   "delta": "-2.0",
+   "headline": "59...Rxe1? traded into the wrong endgame",
+   "body": "Grabbing the rook felt like simplifying, but it gave White exactly the counterplay he needed. Keeping the tension kept the win.",
+   "engine_note": "59...Bb5! (Bb5 Bg6 d5 Bf5 d4) \u2014 improve the bishop, push the d-pawn, let White squirm."
+  },
+  {
+   "idx": 107,
+   "chip": "Mistake",
+   "delta": "-1.8",
+   "headline": "54...Rg3? started the drift",
+   "body": "The first crack. The rook check looks active but it let White's king slip toward your pawns. This is where +7 started leaking.",
+   "engine_note": "54...Rd1! (Rd1 Bf5 d5 Bd7 Bxd7) \u2014 dominate from behind the pawn, then walk the king up."
+  }
+ ],
+ "went_right": [
+  {
+   "idx": 35,
+   "headline": "18...Nxe4! engine's top pick",
+   "body": "Clean central tactic \u2014 you won the opening battle and that's what built the +7 edge."
+  },
+  {
+   "idx": 33,
+   "headline": "17...Re8! perfect coordination",
+   "body": "Best move, pinning everything together while White's pieces tripped over each other."
+  },
+  {
+   "idx": 31,
+   "headline": "16...Rxe5! strong and simple",
+   "body": "Took the center apart the right way. This whole stretch (moves 16-18) is how you want to convert an edge."
+  }
+ ]
+}

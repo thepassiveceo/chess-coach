@@ -1,0 +1,31 @@
+segdurs: {'t0': 3.7, 'h1': 11.05, 'b1': 7.55, 'b2': 6.85, 'b3': 9.85, 'b4': 5.05, 'b5': 5.65, 'b6': 5.05, 'b7': 7.55, 'b8': 5.05, 'b9': 7.25, 'b10': 5.7, 'b11': 6.45, 'b12': 7.15, 'e1': 4.9} total=98.8
+seg video t0 3.70s
+seg video h1 11.05s
+seg video b1 7.55s
+seg video b2 6.85s
+seg video b3 9.85s
+seg video b4 5.05s
+seg video b5 5.65s
+seg video b6 5.05s
+seg video b7 7.55s
+seg video b8 5.05s
+seg video b9 7.25s
+seg video b10 5.70s
+seg video b11 6.45s
+seg video b12 7.15s
+seg video e1 4.90s
+voice t0
+voice h1
+voice b1
+voice b2
+voice b3
+voice b4
+voice b5
+voice b6
+voice b7
+voice b8
+voice b9
+voice b10
+voice b11
+voice b12
+voice e1

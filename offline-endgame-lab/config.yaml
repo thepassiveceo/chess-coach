@@ -1,0 +1,13 @@
+stockfish_path: ./bin/stockfish
+syzygy_path: ./syzygy
+ollama:
+  host: http://localhost:11434
+  model: llama3.1:8b
+  temperature: 0.2
+engine:
+  threads: 4
+  hash_mb: 1024
+  multipv: 3
+  depth: 24
+  syzygy_probe_limit: 5
+  syzygy_probe_depth: 1

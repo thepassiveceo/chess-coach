@@ -1,0 +1,14 @@
+file 'frames/beat0.png'
+duration 8.630
+file 'frames/beat1.png'
+duration 7.998
+file 'frames/beat2.png'
+duration 5.955
+file 'frames/beat3.png'
+duration 5.165
+file 'frames/beat4.png'
+duration 8.138
+file 'frames/beat5.png'
+duration 5.212
+file 'frames/beat6.png'
+duration 7.669

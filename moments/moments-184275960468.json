@@ -1,0 +1,60 @@
+{
+ "takeaways": [
+  "Verdict: a genuinely good game \u2014 23 engine-best moves, only 1 real mistake in 37 moves. But be honest about where it came from: Black self-destructed on move 8.",
+  "Your one slip, 5.d5?, is the familiar pattern: pushing a pawn instead of just recapturing. 5.Bxc4 was free and safe.",
+  "The skill you showed was punishment and conversion: 9.Qa4+! instantly exploited 8...Bb4??, and you never let Black back in.",
+  "Even up +5, small inaccuracies (19.Qa3?, 29.Re7?) each handed back about a pawn. When winning, simplest converting move first."
+ ],
+ "pattern_note": "Night-and-day vs yesterday: no clock panic, no tilt \u2014 you banked a gifted advantage and converted like a professional. That's the version to repeat.",
+ "moments": [
+  {
+   "idx": 8,
+   "chip": "Mistake",
+   "delta": "-1.8",
+   "headline": "5.d5? gave Black the edge for free",
+   "body": "The pawn push looked ambitious but it just created targets \u2014 eval swung from +0.5 to -1.3. The simple recapture was sitting right there.",
+   "engine_note": "5.Bxc4! was the move. Take the pawn back, develop, stay solid. (You did play Bxc4 three moves later anyway.)"
+  },
+  {
+   "idx": 15,
+   "chip": "Gift",
+   "delta": "+3.2",
+   "headline": "8...Bb4?? \u2014 Black walked into it",
+   "body": "Black's bishop sortie to b4 looks active but it hangs the response. This single move took the game from dead equal to +3.2 for you.",
+   "engine_note": "Black had to play 8...Bg6. Instead you got 9.Qa4+! for free \u2014 which you found instantly."
+  },
+  {
+   "idx": 17,
+   "chip": "Gift",
+   "delta": "+1.9",
+   "headline": "9...Bd7? doubled down",
+   "body": "Instead of fighting with 9...b5, Black played a passive developing move while already lost. You were +5 before move 10.",
+   "engine_note": "9...b5 was the only try. After 9...Bd7 you just kept squeezing and Black never had a chance."
+  },
+  {
+   "idx": 56,
+   "chip": "Inaccuracy",
+   "delta": "-0.9",
+   "headline": "29.Re7? slowed the conversion",
+   "body": "Up +5, the rook looked busy but it let Black wriggle. Small thing \u2014 but these are the pawns you hand back in games that aren't already decided.",
+   "engine_note": "29.bxa4! was cleanest \u2014 open the queenside and let the passed pawns do the talking."
+  }
+ ],
+ "went_right": [
+  {
+   "idx": 16,
+   "headline": "9.Qa4+! instant punishment",
+   "body": "The moment Black blundered, you found the refutation without hesitation. That's the killer instinct \u2014 see it, play it."
+  },
+  {
+   "idx": 14,
+   "headline": "8.Bxc4! patient and correct",
+   "body": "Engine's top pick. After the 5.d5? detour you calmly took the pawn back and restored a sound position."
+  },
+  {
+   "idx": 12,
+   "headline": "7.f3! solid setup",
+   "body": "Engine-approved: bolstered the center before Black could generate counterplay. Quiet moves like this are why the win felt easy."
+  }
+ ]
+}

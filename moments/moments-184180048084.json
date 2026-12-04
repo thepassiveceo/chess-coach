@@ -1,0 +1,60 @@
+{
+ "takeaways": [
+  "In winning positions, keep the squeeze: 26...g4! and 22...a5! instead of loosening rook or pawn moves that hand back 1.5-2.5 pawns.",
+  "Don't push queenside pawns early without a plan: 10...b5 created holes and counterplay; 10...f6 challenges the center and keeps your structure sound.",
+  "Pawn storms need the right move order: fix White's pieces with ...a5 first, then roll with ...g5/...h4.",
+  "Your conversion was still strong (+7 at the end) \u2014 cleaner technique turns these 45-movers into 30-movers."
+ ],
+ "pattern_note": "Even in a win, the loose 26...Rf7?-style rook lift in a better position is worth a second look before playing \u2014 the same 'active-looking but loosening' idea has cost you in losses before.",
+ "moments": [
+  {
+   "idx": 51,
+   "chip": "Mistake",
+   "delta": "-2.5",
+   "headline": "26...Rf7? nearly threw away the win",
+   "body": "You were up about 3.6 pawns and this rook lift gave back ~2.5 of them. The rook looks active on f7 but it abandons the kingside clamp just as White's rook gets to the 7th rank.",
+   "engine_note": "26...g4! keeps the squeeze (g4 d5 cxd5 Rxe7 b4). After 27.Ra8 you were still winning but had to work much harder than needed."
+  },
+  {
+   "idx": 19,
+   "chip": "Mistake",
+   "delta": "-1.9",
+   "headline": "10...b5? loosened your queenside too early",
+   "body": "Pushing b5 in front of your future king home gave White the 11.b3 break and real counterplay. No tactics justified it yet.",
+   "engine_note": "10...f6! was the call (f6 Nec4 Be6 b4 f5) \u2014 challenge the center and keep the queenside intact."
+  },
+  {
+   "idx": 43,
+   "chip": "Mistake",
+   "delta": "-1.5",
+   "headline": "22...h4? wrong pawn-storm order",
+   "body": "The kingside attack idea was right, but h4 lets White's knight settle and the pawn becomes a target. You wanted to fix White's queenside pieces first.",
+   "engine_note": "22...a5! first (a5 Nd2 g4 hxg4 Bxg4) \u2014 kick White's pieces off their squares, then roll the kingside pawns."
+  },
+  {
+   "idx": 57,
+   "chip": "Mistake",
+   "delta": "-1.4",
+   "headline": "29...Bd5? let White back in",
+   "body": "Centralizing the bishop looks natural but it released the tension at the wrong moment when the g-pawn break was winning on the spot.",
+   "engine_note": "29...g4! was decisive (g4 hxg4 h3 g5 Bxg5) \u2014 open lines against White's king while you're already better."
+  }
+ ],
+ "went_right": [
+  {
+   "idx": 27,
+   "headline": "14...fxe5! clean central break",
+   "body": "Engine's top pick in a tricky spot \u2014 opened the f-file for your rook and kept every piece coordinated."
+  },
+  {
+   "idx": 25,
+   "headline": "13...f6! solid and principled",
+   "body": "The exact move the engine wanted two moves earlier at move 10 \u2014 challenged White's center instead of weakening your own structure."
+  },
+  {
+   "idx": 53,
+   "headline": "27...Rf8! cold-blooded defense",
+   "body": "Best move right after the 26...Rf7? slip \u2014 tucked the rook back and White's 27.Ra8 invasion fizzled into nothing."
+  }
+ ]
+}

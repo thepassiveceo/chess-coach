@@ -1,0 +1,2 @@
+Pulled 50 games, 0 not yet doctor-checked.
+{"games_pulled": 50, "games_checked": 0, "moves_checked": 0, "leaks_found": 0, "briefs_written": 0, "briefs_null": 0, "masters_fetched": 0, "skipped_anomaly": 0, "skipped_no_pv": 0, "wdl_enabled": false, "ollama_available": false}
