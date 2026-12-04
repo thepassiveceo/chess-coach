@@ -2,8 +2,6 @@
 
 Maurice's local chess coach: turns his public chess.com games into a puzzle trainer, an opening doctor, and a daily loss watch, plus an offline endgame lab and reel builds.
 
-Retired December 4, 2026, by Maurice's order — the coach now lives here as a repo instead of running daily. Nothing about chess runs on a schedule anymore.
-
 ## What it does
 
 - Puzzle factory (`puzzle-factory/puzzle_factory.py`) — pulls his most recent 50 rapid games from chess.com's public API (no token), flags his moves losing 150 centipawns or more with Stockfish 17.1, stores them with FEN + best move in `puzzles.db`, and has Ollama write two-sentence coaching briefs.
