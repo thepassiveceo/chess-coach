@@ -45,7 +45,7 @@ def main():
         sys.exit(1)
     white = game_json["white"]["username"].lower()
     my_color = chess.WHITE if white == USERNAME else chess.BLACK
-    print(f"maurice_color={'white' if my_color == chess.WHITE else 'black'}")
+    print(f"player_color={'white' if my_color == chess.WHITE else 'black'}")
     print(f"opponent={game_json['black']['username'] if my_color == chess.WHITE else game_json['white']['username']}")
 
     game = chess.pgn.read_game(io.StringIO(game_json["pgn"]))

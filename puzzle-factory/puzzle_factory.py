@@ -94,10 +94,10 @@ def find_blunders(pgn_text, my_color, engine, depth):
     puzzles = []
     board = game.board()
     for ply, move in enumerate(game.mainline_moves()):
-        mover_is_maurice = (board.turn == my_color)
+        mover_is_player = (board.turn == my_color)
         pre_cp, best_move = positions[ply]
         post_cp_for_mover = -positions[ply + 1][0]
-        if mover_is_maurice and best_move is not None:
+        if mover_is_player and best_move is not None:
             cp_loss = pre_cp - post_cp_for_mover
             if cp_loss >= BLUNDER_CP:
                 puzzles.append({

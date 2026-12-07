@@ -268,7 +268,7 @@ def analyze_loss(gid, g):
         moves = []
         for i, p in enumerate(plies):
             side = "w" if i % 2 == 0 else "b"
-            maurice = (side == "w") == me_white
+            player = (side == "w") == me_white
             eval_after_w = plies[i + 1]["eval_w"] if i + 1 < n else final_eval_w
             b = chess.Board(p["fen_before"])
             mv = chess.Move.from_uci(p["uci"])
@@ -283,7 +283,7 @@ def analyze_loss(gid, g):
                 "idx": i,
                 "label": move_label(i) + san,
                 "side": side,
-                "maurice": maurice,
+                "player": player,
                 "san": san,
                 "fen_before": p["fen_before"],
                 "fen_after": b.fen(),
@@ -327,19 +327,19 @@ def analyze_loss(gid, g):
                 })
             return out
 
-        maurice_moves = [m for m in moves if m["maurice"]]
+        player_moves = [m for m in moves if m["player"]]
         mistakes = sorted(
-            (m for m in maurice_moves if m["loss_cp"] >= 90),
+            (m for m in player_moves if m["loss_cp"] >= 90),
             key=lambda m: -m["loss_cp"])[:6]
         my_mistakes = deep([m["idx"] for m in mistakes], DEEP_DEPTH)
 
-        opp_moves = [m for m in moves if not m["maurice"]]
+        opp_moves = [m for m in moves if not m["player"]]
         gifts = sorted(
             (m for m in opp_moves if m["loss_cp"] >= 180),
             key=lambda m: -m["loss_cp"])[:3]
         opp_gifts = deep([m["idx"] for m in gifts], 18)
 
-        cands = [m for m in maurice_moves
+        cands = [m for m in player_moves
                  if m["class"] == "best" and abs(m["eval_w"]) <= 250
                  and (m["idx"] // 2 + 1) > 6]
         cands.sort(key=lambda m: -abs(m["eval_w"]))
