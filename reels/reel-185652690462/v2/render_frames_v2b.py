@@ -120,7 +120,7 @@ def title_card(name="title"):
     # cinematic: gold rule lines
     d.rectangle([180, 640, 900, 646], fill=GOLD)
     d.rectangle([180, 1330, 900, 1336], fill=GOLD)
-    fb, _, lines = wrap_fit(["HE RAN OUT OF TIME.", "MAURICE DIDN'T."],
+    fb, _, lines = wrap_fit(["HE RAN OUT OF TIME.", "WHITE DIDN'T."],
                             1000, 96)
     y = 760
     for i, ln in enumerate(lines):
