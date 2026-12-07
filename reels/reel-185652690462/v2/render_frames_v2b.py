@@ -1,6 +1,6 @@
 """v2 renderer for chess-win-185652690462. Static title card (frame 0 safe),
 cinematic dark board frames with arrows + captions + watermark on every frame.
-Maurice is White -> orientation=chess.WHITE. Never import render_frames.py."""
+White -> orientation=chess.WHITE. Never import render_frames.py."""
 import json, os, textwrap
 import chess
 import chess.svg
@@ -127,7 +127,7 @@ def title_card(name="title"):
         fill = GOLD if i == 0 else WHITE_TXT
         y = text_block(d, W / 2, y, [ln], fb, fill, 22)
     fr = ImageFont.truetype(FONT_REG, 40)
-    _, _, subs = wrap_fit(["Rapid chess. Maurice, White.", "16 moves. A flag falls."], 1000, 40, FONT_REG)
+    _, _, subs = wrap_fit(["Rapid chess. White.", "16 moves. A flag falls."], 1000, 40, FONT_REG)
     text_block(d, W / 2, 1420, subs, fr, GREY_TXT, 10)
     watermark(d)
     p = os.path.join(OUT, name + ".png")
@@ -156,7 +156,7 @@ if __name__ == "__main__":
                 accent="BEST MOVE - THREE IN A ROW", name="s3_b3")
     # S4: honest mistakes
     board_frame(fens[27], [("d1", "c2")], ["14. Qc2."],
-                ["Not engine-clean. Maurice owns it."],
+                ["Not engine-clean. White owns it."],
                 accent="MISTAKE", accent_fill=RED_TXT, name="s4_qc2")
     board_frame(fens[31], [("g1", "h1")], ["16. Kh1."],
                 ["Another one. Steady, not clean."],
@@ -172,6 +172,6 @@ if __name__ == "__main__":
                 name="s5_ba6")
     # S6: the flag
     board_frame(fens[31], [], ["THE FLAG FELL."],
-                ["Move 16. 421.9 seconds left on Maurice's clock.",
+                ["Move 16. 421.9 seconds left on the clock.",
                  "11.1 seconds a move. Win on time."],
                 accent="1 - 0", name="s6_flag")

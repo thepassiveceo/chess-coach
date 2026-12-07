@@ -1,6 +1,6 @@
 """Render 9:16 reel frames for game 185607370932, v3 (slow cinematic style).
-Maurice Black 1290 vs FalconA4E17 1289, rapid, resignation move 46.
-Board orientation = chess.BLACK (Maurice is Black).
+Black 1290 vs FalconA4E17 1289, rapid, resignation move 46.
+Board orientation = chess.BLACK (the player is Black).
 Static title card (frame 0 must show it). Watermark on EVERY frame.
 No sparkle/star graphics. Intermediates in the work dir, never /tmp."""
 import json, os
@@ -123,7 +123,7 @@ def frame_title():
         y += hh + 18
     gold_rule(d, y + 20)
     fr = ImageFont.truetype(FONT_REG, 40)
-    sub = ["Maurice  \u00b7  Black  \u00b7  1290",
+    sub = ["Black  \u00b7  1290",
            "vs FalconA4E17  \u00b7  1289",
            "Rapid  \u00b7  46 moves  \u00b7  White resigned"]
     text_block(d, W / 2, y + 60, sub, fr, GRAY, 12)
@@ -164,7 +164,7 @@ beats = [
                    sub_lines=["White blunders."])),
     ("board", dict(fen_idx=78, arrows=[("e3", "f3", RED)],
                    caption_lines=["39... Kf3??"],
-                   sub_lines=["Maurice blunders right back.",
+                   sub_lines=["Black blunders right back.",
                               "Owning it."])),
     ("board", dict(fen_idx=82, arrows=[("f3", "f2", RED)],
                    caption_lines=["41... Kf2?"],

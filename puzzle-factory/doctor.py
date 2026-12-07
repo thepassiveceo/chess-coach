@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Chess Opening Doctor for Maurice's puzzle factory.
+"""Chess Opening Doctor for the puzzle factory.
 
 Adapts the "Chess opening doctor" blueprint (Ollama + Stockfish stack) to
-Maurice's actual setup:
+The actual setup:
 
   - Games come from his chess.com account (iamyourchallengersir, rapid,
     standard chess only) via the public chess.com API -- NOT the Lichess

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puzzle factory for Maurice (chess.com).
+"""Puzzle factory (chess.com).
 
 Adapted from the "Build puzzle factory" blueprint (Lichess version):
   chess.com public API -> python-chess + Stockfish 17.1 -> SQLite -> Ollama briefs.
@@ -8,9 +8,9 @@ Differences from the Lichess blueprint:
   - No API token needed: chess.com's Published-Data API is public/read-only.
     A proper User-Agent header is required (default python-requests gets 403).
   - Games arrive as JSON with a PGN field per game (plus a /pgn download).
-  - Maurice plays rapid, so we pull his most recent rapid games (not blitz).
+  - Rapid only, so we pull the most recent rapid games (not blitz).
   - Only HIS blunders become puzzles (the blueprint flags every big swing,
-    including the opponent's). A puzzle is a position where Maurice blundered,
+    including the opponent's). A puzzle is a position where the player blundered,
     with the engine's best move as the solution.
 
 Usage:
@@ -73,7 +73,7 @@ def eval_cp(score_pov):
 
 
 def find_blunders(pgn_text, my_color, engine, depth):
-    """Return puzzle dicts for 150cp+ blunders played by Maurice in one game."""
+    """Return puzzle dicts for 150cp+ blunders played by the player in one game."""
     game = chess.pgn.read_game(io.StringIO(pgn_text))
     if game is None:
         return []

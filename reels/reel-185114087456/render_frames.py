@@ -1,6 +1,6 @@
-"""Render 9:16 reel frames for game 185114087456 (Maurice Black vs Barotseguy).
+"""Render 9:16 reel frames for game 185114087456 (Black vs Barotseguy).
 The counterpunch: 15...Nf3+! 16...Nxd4+! 17...O-O into the attack, 24...Qxf4,
-28...e3!, 32...Bxg1!, resignation after 33...Qf2+. Maurice is Black ->
+28...e3!, 32...Bxg1!, resignation after 33...Qf2+. Black ->
 orientation=chess.BLACK."""
 import json, os
 import chess
@@ -98,12 +98,12 @@ def frame_card(big_lines, sub_lines=(), accent=None):
 
 beats = [
     ("card", dict(big_lines=["THE", "COUNTERPUNCH."],
-                  sub_lines=["Maurice, Black, vs Barotseguy.",
+                  sub_lines=["Black vs Barotseguy.",
                              "33 moves."])),
     ("board", dict(fen=fens[23], arrows=[],
                    caption_lines=["THE STORM."],
                    sub_lines=["9.g4, 10.g5, 12.h4.",
-                              "White lunges. Maurice absorbs it."])),
+                              "White lunges. Black absorbs it."])),
     ("board", dict(fen=fens[32], arrows=[("f3", "d4")],
                    caption_lines=["16...Nxd4+!", "THE SHOT."],
                    sub_lines=["15...Nf3+! first. Then the knight",
@@ -117,7 +117,7 @@ beats = [
                    sub_lines=["The material starts falling."])),
     ("board", dict(fen=fens[56], arrows=[("e4", "e3")],
                    caption_lines=["28...e3!", "THE STEAMROLLER."],
-                   sub_lines=["Maurice thought longest here.",
+                   sub_lines=["Black thought longest here.",
                               "The pawn that ended it."])),
     ("board", dict(fen=fens[64], arrows=[("e3", "g1")],
                    caption_lines=["32...Bxg1!", "NO ESCAPE."],

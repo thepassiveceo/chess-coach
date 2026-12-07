@@ -1,4 +1,4 @@
-"""Render 9:16 reel frames for game 184969026584 (Maurice Black vs GerhardSova)."""
+"""Render 9:16 reel frames for game 184969026584 (Black vs GerhardSova)."""
 import json, os, sys
 import chess
 import chess.svg

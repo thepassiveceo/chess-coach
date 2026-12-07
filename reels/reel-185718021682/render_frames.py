@@ -1,8 +1,8 @@
-"""Render 9:16 reel frames for game 185718021682 (Maurice Black 1284 vs user8z6ei 1193).
+"""Render 9:16 reel frames for game 185718021682 (Black 1284 vs user8z6ei 1193).
 Story: 8.g4/9.h4 weaken White; 9...Nxg4 punishes; 10...Nxe7 clean recapture;
 12.Nxf7?? the knight sac that wasn't -> 12...Bxf7, 13...Kxf7 king walks up;
 19...Qg4+ then 20.Kh1?? traps the queen -> 20...Qxh5, resignation.
-Maurice is Black -> orientation=chess.BLACK."""
+Black -> orientation=chess.BLACK."""
 import json, os
 import chess
 import chess.svg
@@ -116,7 +116,7 @@ def frame_card(big_lines, sub_lines=(), accent=None):
 
 beats = [
     ("card", dict(big_lines=["THE KNIGHT SAC", "THAT WASN'T."],
-                  sub_lines=["Maurice, Black, vs user8z6ei.",
+                  sub_lines=["Black vs user8z6ei.",
                              "20 moves. Resignation."])),
     ("board", dict(fen=fens[18], arrows=[("f6", "g4")],
                    caption_lines=["9...Nxg4.", "PUNISH THE WEAKNESS."],

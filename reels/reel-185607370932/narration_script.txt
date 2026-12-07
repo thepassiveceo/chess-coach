@@ -1,6 +1,6 @@
-The king walked up like he owned the board. Maurice, playing black, against Falcon A four E seventeen. Forty-six moves.
-Move two. White brings the queen out early. A mistake. Maurice just develops his knight. Calm, positional punishment.
-Move eleven. Pawn to b-five. Maurice expands on the queenside and takes control.
+The king walked up like he owned the board. Black against Falcon A four E seventeen. Forty-six moves.
+Move two. White brings the queen out early. A mistake. Black just develops his knight. Calm, positional punishment.
+Move eleven. Pawn to b-five. Black expands on the queenside and takes control.
 Move twenty. Knight to a-four. The engine's best move. The trap is set.
 Then the king starts walking. King to b-six. King takes c-five. Deep in enemy territory, like he owns the board.
 Move forty-four. The pawn promotes. A brand new queen. Game over.

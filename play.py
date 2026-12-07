@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Casual chat chess vs Maurice. He plays White, Alfred (Stockfish @ ~1100) plays Black.
+"""Casual chat chess. The player plays White, Alfred (Stockfish @ ~1100) plays Black.
 
 Usage:
   play.py new            -> start/restart a game, prints state JSON
-  play.py move <san|uci> -> play Maurice's move, engine replies, prints state JSON
+  play.py move <san|uci> -> play the player's move, engine replies, prints state JSON
   play.py state          -> print current state JSON
 
 State JSON: {fen, moves:[san...], turn, over, result, last: {human, engine}}
@@ -64,7 +64,7 @@ def describe(board):
     if board.is_checkmate():
         winner = "black" if board.turn == chess.WHITE else "white"
         return True, "checkmate", ("Alfred wins!" if winner == "black"
-                                   else "Maurice wins!")
+                                   else "White wins!")
     if board.is_stalemate():
         return True, "stalemate", "Stalemate — draw."
     if board.is_insufficient_material():

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Time-usage analysis for Maurice's clock trouble.
+"""Time-usage analysis for clock trouble.
 
-Reads [%clk] stamps from chess.com PGNs, computes time spent per Maurice move,
+Reads [%clk] stamps from chess.com PGNs, computes time spent per player move,
 and renders an HTML widget with clock charts for the two flagged games plus
 aggregate stats across recent rapid games.
 
@@ -24,7 +24,7 @@ def clk_seconds(s):
 
 
 def analyze_game(g):
-    """Return dict with Maurice's per-move time use, or None if no clocks."""
+    """Return dict with per-move time use, or None if no clocks."""
     pgn = g.get("pgn", "")
     stamps = re.findall(r"\[%clk (\d+:\d+:[\d.]+)\]", pgn)
     if len(stamps) < 4:
@@ -44,7 +44,7 @@ def analyze_game(g):
         sans.append(board.san(mv))
         board.push(mv)
     rem = [clk_seconds(s) for s in stamps]
-    # Maurice's plies: even idx if he's white, odd if black
+    # The player's plies: even idx if white, odd if black
     mine = [i for i in range(len(moves)) if (i % 2 == 0) == me_white]
     spent, left = [], []
     prev = START
@@ -130,7 +130,7 @@ def main():
                 games.append(t)
     games.sort(key=lambda t: t["id"])
     flagged = [t for t in games if t["id"] in ("184871948308", "184581760176")]
-    # aggregate: avg seconds per Maurice move, and avg in last 10 moves of each game
+    # aggregate: avg seconds per player move, and avg in last 10 moves of each game
     all_spent = [s for t in games for s in t["spent"]]
     late_spent = [s for t in games for s in t["spent"][-10:]]
     avg_all = sum(all_spent) / max(1, len(all_spent))

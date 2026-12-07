@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off re-analysis of chess.com game 185945684312 (Maurice's account).
+"""One-off re-analysis of chess.com game 185945684312.
 
 Replicates puzzle_factory.find_blunders exactly (depth 16, Threads=4,
 Hash=256) so the result is comparable with the factory's stored rows.

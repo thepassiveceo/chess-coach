@@ -1,6 +1,6 @@
-"""Render 9:16 reel frames for game 185607370932 (Maurice Black 1290 vs FalconA4E17 1289).
+"""Render 9:16 reel frames for game 185607370932 (Black 1290 vs FalconA4E17 1289).
 The king walk: early 2.Qf3 punished, 11...b5 expansion, 20...Na4!, 21...Kb6
-and 26...Kxc5 king walk, 44...e1=Q promotion, resignation on 46. Maurice is
+and 26...Kxc5 king walk, 44...e1=Q promotion, resignation on 46.
 Black -> orientation=chess.BLACK."""
 import json, os
 import chess
@@ -99,15 +99,15 @@ def frame_card(big_lines, sub_lines=(), accent=None):
 beats = [
     ("card", dict(big_lines=["THE KING WALKED UP",
                              "LIKE HE OWNED THE BOARD."],
-                  sub_lines=["Maurice, Black, vs FalconA4E17.",
+                  sub_lines=["Black vs FalconA4E17.",
                              "46 moves. White resigned."])),
     ("board", dict(fen=fens[4], arrows=[("g8", "f6")],
                    caption_lines=["2...Nf6.", "PUNISH THE EARLY QUEEN."],
                    sub_lines=["2.Qf3 was an inaccuracy.",
-                              "Maurice develops with tempo."])),
+                              "Black develops with tempo."])),
     ("board", dict(fen=fens[22], arrows=[("b7", "b5")],
                    caption_lines=["11...b5.", "QUEENSIDE EXPANSION."],
-                   sub_lines=["Maurice takes control",
+                   sub_lines=["Black takes control",
                               "of the queenside."])),
     ("board", dict(fen=fens[40], arrows=[("b6", "a4")],
                    caption_lines=["20...Na4!", "THE ENGINE'S BEST MOVE."],

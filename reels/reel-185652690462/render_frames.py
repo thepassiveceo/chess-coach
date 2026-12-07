@@ -1,7 +1,7 @@
-"""Render 9:16 reel frames for game 185652690462 (Maurice White 1298 vs De-lena 1299).
+"""Render 9:16 reel frames for game 185652690462 (White 1298 vs De-lena 1299).
 Story: 10.Nxc6 and 11.Nxe4 back-to-back knight captures seize the center;
-15.Rad1 pressure; 16.Kh1; De-lena flags with Maurice holding 421s.
-Maurice is White -> orientation=chess.WHITE."""
+15.Rad1 pressure; 16.Kh1; De-lena flags with White holding 421s.
+White -> orientation=chess.WHITE."""
 import json, os
 import chess
 import chess.svg
@@ -107,7 +107,7 @@ def frame_card(big_lines, sub_lines=(), accent=None):
 beats = [
     ("card", dict(big_lines=["BACK-TO-BACK KNIGHTS.",
                              "SEVEN MINUTES LEFT."],
-                  sub_lines=["Maurice, White, vs De-lena.",
+                  sub_lines=["White vs De-lena.",
                              "16 moves. Black flagged on time."])),
     ("board", dict(fen=fens[19], arrows=[("c3", "c6")],
                    caption_lines=["10.Nxc6.", "SEIZE THE CENTER."],
@@ -117,13 +117,13 @@ beats = [
                    sub_lines=["Black's center is gone."])),
     ("board", dict(fen=fens[29], arrows=[("a1", "d1")],
                    caption_lines=["15.Rad1.", "PRESSURE ON THE FILE."],
-                   sub_lines=["Maurice keeps squeezing."])),
+                   sub_lines=["White keeps squeezing."])),
     ("board", dict(fen=fens[31], arrows=[],
                    caption_lines=["16.Kh1.", "THEN THE FLAG FELL."],
                    sub_lines=["Black's time ran out."])),
     ("board", dict(fen=fens[31], arrows=[],
                    caption_lines=["16 MOVES.", "BLACK FLAGGED."],
-                   sub_lines=["Seven minutes left on Maurice's clock.",
+                   sub_lines=["Seven minutes left on the clock.",
                               "Eleven seconds a move. No time trouble."],
                    accent="thepassive.ceo")),
 ]

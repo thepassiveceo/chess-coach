@@ -120,7 +120,7 @@ def net_material(board, me):
 
 
 def reel_verdict(analysis):
-    """Maurice's bar (2026-10-07): a win only gets a reel if it's as great
+    """The bar (2026-10-07): a win only gets a reel if it's as great
     as the GerhardSova game — signature tactical shots, clean conversion,
     clock control. Returns {reel_worthy, shots, reasons}."""
     import chess
@@ -191,7 +191,7 @@ def reel_verdict(analysis):
 
 
 def clock_stats(pgn_text, me_white, moves, time_control_s=600.0):
-    """Maurice's clock usage from [%clk] PGN stamps.
+    """Clock usage from [%clk] PGN stamps.
 
     Returns None when stamps are missing. Otherwise:
     {time_left_end_s, avg_sec_per_move, max_think_s, max_think_move,

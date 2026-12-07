@@ -1,6 +1,6 @@
 # Chess Coach
 
-Maurice's local chess coach: turns his public chess.com games into a puzzle trainer, an opening doctor, and a daily loss watch, plus an offline endgame lab and reel builds.
+Local chess coach: turns public chess.com games into a puzzle trainer, an opening doctor, and a daily loss watch, plus an offline endgame lab and reel builds.
 
 ## What it does
 
