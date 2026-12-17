@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Local databases and runtime state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+state.json
+state.json.tmp
+play/
+
+# Logs, local binaries, and models (the dated run logs already in the repo stay tracked)
+*.log
+puzzle-factory/bin/
+puzzle-factory/lib/
+puzzle-factory/chessenv/
+stockfish
+stockfish-*
+syzygy/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
